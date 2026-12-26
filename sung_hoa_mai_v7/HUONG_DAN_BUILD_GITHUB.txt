@@ -1,0 +1,41 @@
+MATCHLOCK MOD (SÚNG HỎA MAI) v7 — FABRIC 1.20.1 + GECKOLIB 4
+=============================================================
+
+1. YÊU CẦU CÀI ĐẶT KHI CHƠI
+----------------------------
+- Minecraft Java Edition 1.20.1
+- Fabric Loader >= 0.15.0 (khuyên dùng 0.15.11)
+- Fabric API (1.20.1, bản 0.92.2+1.20.1 trở lên)
+- GeckoLib 4 cho Fabric 1.20.1 (>= 4.4, bản build dùng 4.4.9)
+
+2. THAY ĐỔI Ở BẢN v6 & v7
+--------------------------
+- v6: Thêm com.eliotlash.mclib và com.eliotlash.molang vào khối content của
+      repo GeckoLib trong build.gradle (sửa lỗi Could not find com.eliotlash.mclib:mclib:20).
+- v7: Bỏ thư mục bọc matchlock_mod/ thừa (đưa toàn bộ tệp dự án ra thẳng
+      thư mục gốc của file zip) và nâng cấp .github/workflows/build.yml để tự
+      tìm thư mục chứa settings.gradle nếu người dùng lỡ để dự án trong thư mục con.
+
+3. CÁCH BUILD FILE .JAR TRÊN GITHUB ACTIONS
+--------------------------------------------
+1. Giải nén sung_hoa_mai_v7.zip vào một thư mục.
+2. Đưa TOÀN BỘ tệp & thư mục bên trong thư mục vừa giải nén lên THƯ MỤC GỐC repo GitHub:
+   - Bắt buộc phải có ở gốc repo: settings.gradle, build.gradle, gradle.properties,
+     thư mục src/, thư mục gradle/, và thư mục ẩn .github/workflows/build.yml.
+   - Lưu ý khi kéo thả trên web GitHub: nhớ bật hiển thị tệp ẩn (Windows: View -> Show -> Hidden items;
+     macOS: Cmd + Shift + .) để không bỏ sót thư mục .github và tệp .gitignore.
+   - (Workflow v7 sẽ tự tìm settings.gradle kể cả khi bạn đặt dự án trong thư mục con như matchlock_mod/,
+     nhưng vẫn khuyến nghị đặt ở thư mục gốc repo cho gọn.)
+3. Commit / Push lên nhánh chính -> vào tab Actions -> chờ workflow
+   "Build Fabric 1.20.1 Mod" chạy xanh -> tải artifact matchlock_mod-fabric-1.20.1.
+
+4. ĐIỀU KHIỂN & CƠ CHẾ TRONG GAME
+----------------------------------
+- Điều kiện dùng súng: Súng nằm ở TAY CHÍNH và TAY PHỤ phải ĐỂ TRỐNG hoàn toàn.
+- Khi đang cầm súng: vô hiệu hóa đánh tay, đập block (chuột trái) và đặt/dùng block (chuột phải).
+- R            : Nạp đạn (chạy animation 5.00s; giống nỏ, chỉ tiêu tốn 1 Copper Ammo khi nạp xong).
+- Chuột phải   : Giữ để ngắm (hạ tâm đúng iron_sight, zoom x1.5, khóa rung bước chân).
+- Chuột trái   : Bắn (giữ chuột phải + chuột trái để bắn khi đang ngắm).
+- G            : Xem súng (Inspect).
+- Dưới nước    : 100% xịt đạn (misfire, không mất đạn). Trời mưa: 45% xịt đạn.
+- Đạn          : Copper Ammo (viên bi đồng tròn 16x16), ID: matchlock_mod:copper_ammo.
